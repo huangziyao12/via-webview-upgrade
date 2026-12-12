@@ -1,0 +1,16 @@
+# 大体积二进制（内核 APK / so，版权 + 体积原因不入库）
+*.apk
+*.so
+*.zip
+
+# 临时 / 输出
+out/
+*.pyc
+__pycache__/
+.DS_Store
+
+# 敏感 / 设备相关
+packages*.xml
+*.db
+*.jks
+framework-res.apk

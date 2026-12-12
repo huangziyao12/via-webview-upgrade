@@ -3,6 +3,9 @@
 把一台 **Android 8.1、32 位（armeabi-v7a）、1GB RAM、已 Root 的封闭 ROM 设备**（VORMOR X5pro）上
 的 WebView 内核从 **61 升级到 95**，并解决过程中遇到的全部坑，整理成可复现的完整方案。
 
+> **快速开始**：懒得看原理只想动手？直接下载 [Release 一键工具包](#release-一键工具包)，
+> 解压后 `bash oneclick.sh <内核APK>` 一条命令搞定。
+
 > 目标软件是 Via 浏览器（`mark.via`），但方案本身**不依赖 Via**：任何走系统 WebView 的 App
 > （微信、QQ、各类内置网页的 App）都适用，只是 Via 恰好是"无自带内核、纯依赖系统 WebView"的典型。
 
@@ -10,6 +13,7 @@
 
 ## 目录
 
+- [Release 一键工具包](#release-一键工具包)
 - [0. 一句话结论](#0-一句话结论)
 - [1. 背景与机制](#1-背景与机制)
 - [2. 最终成功方案（三条关键）](#2-最终成功方案三条关键)
@@ -21,6 +25,31 @@
 - [8. 备选方案：LSPosed Hook](#8-备选方案lsposed-hook)
 - [9. 仓库文件说明](#9-仓库文件说明)
 - [10. 免责声明](#10-免责声明)
+
+---
+
+## Release 一键工具包
+
+不想手动跑每一步？下载 Release 里的自包含工具包（含可执行工具二进制，无需装 Android SDK）：
+
+**下载**：
+https://github.com/huangziyao12/via-webview-upgrade/releases/download/v1.0/via-webview-upgrade-toolkit-v1.0.zip
+
+**用法**：
+
+```bash
+unzip via-webview-upgrade-toolkit-v1.0.zip
+cd toolkit
+bash oneclick.sh <内核APK路径>            # Linux / macOS / Git Bash
+oneclick.bat <内核APK路径>               # Windows
+```
+
+工具包已内置 `zipalign` / `apksigner` / `aapt2`，脚本自动完成：
+拉 framework-res → 白名单补丁 → 提取 so → 打包模块 → 推设备 → 刷入 → 验证，
+含低内存闪退修复。详见 `toolkit/README.md`。
+
+> **内核 APK 从哪来**：APKMirror 搜 "Android System WebView arm-v7a"（最高 119），
+> 或 LineageOS 编译版（com.android.webview，最高 138）。必须选 **armeabi-v7a 单体包**。
 
 ---
 
